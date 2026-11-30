@@ -11,7 +11,7 @@ export const skills = [
       { name: "Astro", icon: "astro" },
       { name: "Tailwind", icon: "tailwind" },
       { name: "Vite", icon: "vite" },
-      { name: "Nextjs", icon: "nextjs" },
+      { name: "Next.js", icon: "nextjs" },
       
     ]
   },
@@ -28,7 +28,7 @@ export const skills = [
     name: "Tools",
     key: "skills.category.tools",
     skills: [
-      { name: "Github", icon: "github" },
+      { name: "GitHub", icon: "github" },
       { name: "Git", icon: "git" },
       { name: "Linux", icon: "linux" },
       { name: "Figma", icon: "figma" },
@@ -43,7 +43,7 @@ export const skills = [
     skills: [
       { name: "Go", icon: "go" },
       { name: "Docker", icon: "docker" },
-      { name: "CPLUSPLUS", icon: "cplusplus" }
+      { name: "C++", icon: "cplusplus" }
     ]
   }
 ];

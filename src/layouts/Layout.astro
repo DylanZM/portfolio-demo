@@ -50,6 +50,9 @@ import es from '../i18n/es.json';
 				applyTranslations();
 				const label = document.getElementById('lang-label');
 				if (label) label.textContent = lang.toUpperCase();
+				document.querySelectorAll('.mobile-lang-btn').forEach((b) => {
+					b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+				});
 			}
 
 			window.translateTo = setLanguage;

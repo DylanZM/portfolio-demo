@@ -22,7 +22,7 @@ import heroGif from "../assets/bloub-first-cicleF.gif";
     </h2>
     <div class="flex items-center gap-1.5 mt-1">
       <MapPin class="w-4 h-4 text-primary" />
-      <span class="text-secondary text-sm font-medium"
+      <span class="text-secondary text-sm font-medium" data-i18n="hero.location"
         >Dominican Republic 🇩🇴</span
       >
     </div>
@@ -41,11 +41,9 @@ import heroGif from "../assets/bloub-first-cicleF.gif";
   >
     <div class="relative">
       <img
-        id="hero-gif"
         src={heroGif.src}
         alt="DylanZM"
-        class="w-44 h-44 object-cover sm:w-56 sm:h-56 md:w-80 md:h-80"
-        style="transform: scaleX(-1) translate(0px, 0px); transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);"
+        class="w-44 h-44 object-cover sm:w-56 sm:h-56 md:w-80 md:h-80 -scale-x-100"
       />
     </div>
     <Button
@@ -56,40 +54,3 @@ import heroGif from "../assets/bloub-first-cicleF.gif";
   </div>
 </section>
 
-<script is:inline>
-  (function () {
-    const gif = document.getElementById("hero-gif");
-    if (!gif) return;
-
-    let targetX = 0,
-      targetY = 0,
-      currentX = 0,
-      currentY = 0;
-
-    document.addEventListener("mousemove", (e) => {
-      const rect = gif.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      const diffX = e.clientX - centerX;
-      const diffY = e.clientY - centerY;
-
-      const maxMove = 20;
-      const distance = Math.sqrt(diffX * diffX + diffY * diffY);
-      const maxDist = 400;
-
-      const factor = Math.min(distance / maxDist, 1);
-      targetX = (diffX / (distance || 1)) * maxMove * factor;
-      targetY = (diffY / (distance || 1)) * maxMove * factor;
-    });
-
-    function animate() {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-
-      gif.style.transform = `scaleX(-1) translate(${currentX}px, ${currentY}px)`;
-      requestAnimationFrame(animate);
-    }
-    animate();
-  })();
-</script>

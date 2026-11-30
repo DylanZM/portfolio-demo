@@ -14,6 +14,10 @@ const { class: className } = Astro.props;
   import type { MorphIconElement } from "morphicons/element";
   const btn = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
   const icon = btn.querySelector<MorphIconElement>("morph-icon")!;
+  const syncIcon = () => {
+    icon.icon = document.documentElement.classList.contains("dark") ? Moon : Sun;
+  };
+  syncIcon();
   btn.addEventListener("click", () => {
     const dark = document.documentElement.classList.toggle("dark");
     icon.icon = dark ? Moon : Sun;

@@ -5,6 +5,9 @@ import Mail from "./icons/Mail.astro";
 import Logo from "./icons/Logo.astro";
 import MorphIcon from "morphicons/astro";
 import { ChevronDown, Menu, Moon, Sun, X } from "lucide";
+
+const isHome = Astro.url.pathname === '/';
+const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md overflow-visible" style="background: color-mix(in srgb, var(--bg) 85%, transparent);">
@@ -32,16 +35,16 @@ import { ChevronDown, Menu, Moon, Sun, X } from "lucide";
       class="hidden items-center space-x-6 text-sm font-medium tracking-wide md:flex"
     >
       <li>
-        <a href="#projects" class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.projects">Projects</a>
+        <a href={sectionHref('#projects')} class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.projects">Projects</a>
       </li>
       <li>
-        <a href="#experience" class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.experience">Experience</a>
+        <a href={sectionHref('#experience')} class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.experience">Experience</a>
       </li>
       <li>
-        <a href="#about" class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.about">About</a>
+        <a href={sectionHref('#about')} class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.about">About</a>
       </li>
       <li>
-        <a href="#contact" class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.contact">Contact</a>
+        <a href={sectionHref('#contact')} class="relative transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:top-full after:mt-1 after:w-0 after:h-[3px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full" data-i18n="nav.contact">Contact</a>
       </li>
       <li class="relative">
         <button id="lang-toggle" type="button" aria-label="Toggle language" aria-expanded="false" class="flex items-center gap-2 cursor-pointer">
@@ -73,10 +76,10 @@ import { ChevronDown, Menu, Moon, Sun, X } from "lucide";
     </div>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects"><span>#</span>projects</a>
-      <a href="#experience" class="mobile-nav-link" data-i18n="nav.experience"><span>#</span>experience</a>
-      <a href="#about" class="mobile-nav-link" data-i18n="nav.about"><span>#</span>about</a>
-      <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact"><span>#</span>contact</a>
+      <a href={sectionHref('#projects')} class="mobile-nav-link" data-i18n="nav.projects"><span>#</span>projects</a>
+      <a href={sectionHref('#experience')} class="mobile-nav-link" data-i18n="nav.experience"><span>#</span>experience</a>
+      <a href={sectionHref('#about')} class="mobile-nav-link" data-i18n="nav.about"><span>#</span>about</a>
+      <a href={sectionHref('#contact')} class="mobile-nav-link" data-i18n="nav.contact"><span>#</span>contact</a>
     </nav>
 
     <div class="mobile-menu-footer">
@@ -185,6 +188,10 @@ import { ChevronDown, Menu, Moon, Sun, X } from "lucide";
   });
 
   // Mobile language switch
+  const savedLang = localStorage.getItem("lang") || "en";
+  document.querySelectorAll(".mobile-lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === savedLang);
+  });
   document.querySelectorAll(".mobile-lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const lang = btn.getAttribute("data-lang")!;
