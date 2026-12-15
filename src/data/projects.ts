@@ -1,4 +1,4 @@
-import medisysImg from '../assets/projects/medisys.svg';
+import medisysImg from '../assets/projects/medisys-official.png';
 import playgroundImg from '../assets/projects/playground.png';
 import taskmanagerImg from '../assets/projects/task-manager.png';
 

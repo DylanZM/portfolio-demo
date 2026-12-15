@@ -21,8 +21,8 @@ const {
   class="group flex flex-col reveal-child border border-secondary overflow-hidden transition-all duration-250 ease-out hover:-translate-y-1 hover:border-primary"
   style="background: var(--surface);"
 >
-  <div class="overflow-hidden">
-    <img src={img} alt={alt} class="w-full h-48 object-cover transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-110" />
+  <div class="overflow-hidden border-b border-secondary" style="aspect-ratio: 16 / 9; background: var(--bg);">
+    <img src={img} alt={alt} loading="lazy" class="w-full h-full object-contain transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-110" />
   </div>
 
   <div class="flex flex-col gap-3 flex-1 p-5">
